@@ -44,10 +44,10 @@ append_pkgconfig_path() {
 exists_exe() {
   pathstr="$1"
   if [ -z "$pathstr" ]; then
-    return 2
+    return 2 # ENOENT
   fi
 
-  if which "$pathstr" &>/dev/null; then
+  if command -v "$pathstr" &>/dev/null; then
     echo "$pathstr" # success!
     return 0 # truthy
   else
